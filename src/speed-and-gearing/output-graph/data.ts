@@ -3,6 +3,8 @@ export type OutputGraphData = {
   originY: number;
   canvasHeight: number;
   canvasWidth: number;
+  /** Whether there's too little room for labels with units. */
+  compact: boolean;
   topMargin: number;
   bottomMargin: number;
   leftMargin: number

@@ -23,7 +23,7 @@
 }
 
 .tooltip {
-  visibility: hidden;
+  display: none;
   border-radius: 0.2em;
   position: absolute;
   top: -0.2em;
@@ -35,10 +35,9 @@
   text-align: left;
   padding: 0.15em 0.3em;
   font-size: 0.9em;
-  display: inline-block;
   min-width: 10ch;
 }
 
 .tooltipTarget:hover .tooltip {
-  visibility: visible;
+  display: inline-block;
 }

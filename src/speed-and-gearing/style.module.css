@@ -2,6 +2,10 @@
 
 .cars {
   @apply flex flex-col lg:flex-row  items-start gap-3;
+
+  > * {
+    @apply max-w-full;
+  }
 }
 
 .car {
@@ -36,6 +40,10 @@
 
 .inputPresets {
   @apply mb-3 flex flex-wrap items-start gap-2;
+
+  > * {
+    @apply max-w-full;
+  }
 }
 
 .controls {
@@ -97,6 +105,7 @@
 
 .inputGroup {
   @apply flex flex-col gap-[1px];
+  @apply max-w-full;
   flex-shrink: 0; /* don’t let it shrink */
   flex-grow: 0; /* don’t let it grow */
   flex-basis: auto; /* take only as much space as it needs */
@@ -114,11 +123,11 @@
   }
 
   select {
-    @apply cursor-pointer bg-white border border-gray-400 rounded mx-[1px] px-1 py-1 mb-1 w-auto;
+    @apply cursor-pointer bg-white border border-gray-400 rounded mx-[1px] px-1 py-1 mb-1 w-auto max-w-full;
   }
 
   .inputField {
-    white-space: nowrap;
+    @apply sm:whitespace-nowrap;
   }
 }
 
@@ -166,6 +175,10 @@
 
 .avoid {
 
+}
+
+.outputTableScroller {
+  @apply max-lg:overflow-x-auto;
 }
 
 .outputTable {
