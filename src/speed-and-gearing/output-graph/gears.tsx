@@ -71,6 +71,7 @@ export default function Gears({data}: Props) {
 
   const props = {
     data,
+    compact: data.compact,
     getIdleLabelY: allocateIdleLabelY,
     measureText,
   }

@@ -1,3 +1,4 @@
+import "@/shared/konva-global";
 import {Layer, Stage} from 'react-konva';
 import {useCarSpec} from "@/speed-and-gearing/car-spec-context";
 import styles from "@/speed-and-gearing/style.module.css";
@@ -6,6 +7,7 @@ import SpeedLimit from "@/speed-and-gearing/output-graph/speed-limit";
 import Axes from "@/speed-and-gearing/output-graph/axes";
 import Gears from "@/speed-and-gearing/output-graph/gears";
 import {OutputGraphData} from "@/speed-and-gearing/output-graph/data";
+import {useFittedWidth} from "@/shared/use-fitted-width";
 import {usePreferences} from "@/speed-and-gearing/preferences";
 import AvoidRpmBand from "@/speed-and-gearing/output-graph/avoid-rpm-band";
 import TopGearCruiseMarker from "@/speed-and-gearing/output-graph/top-gear-cruise-marker";
@@ -17,6 +19,7 @@ type Props = {
 export default function OutputGraph({index}: Props) {
   const {preferences} = usePreferences();
   const {carSpec, output} = useCarSpec();
+  const {ref, style, fittedWidth: canvasWidth} = useFittedWidth(600);
   const gears = output.carSpec.gears;
   if (gears === undefined) {
     return <p>No gears defined for this car.</p>;
@@ -26,8 +29,8 @@ export default function OutputGraph({index}: Props) {
   // todo: replace these with textMetrics once it's widely supported https://stackoverflow.com/questions/1134586/how-can-you-find-the-height-of-text-on-an-html-canvas
   const lineHeight = 16;
 
-  const canvasWidth = 600;
   const canvasHeight = 400;
+  const compact = canvasWidth < 480;
   const bottomMargin = 20;
   const leftMargin = 40;
   const topMargin = 20;
@@ -71,6 +74,7 @@ export default function OutputGraph({index}: Props) {
     topMargin,
     canvasHeight,
     canvasWidth,
+    compact,
     leftMargin,
     rightMargin,
     fastestMph,
@@ -87,7 +91,8 @@ export default function OutputGraph({index}: Props) {
   }
 
   return (
-    <div id={`mphAtRpm${index}`} className={`${styles.mphAtRpm} ${styles.outputGraph}`}>
+    <div id={`mphAtRpm${index}`} className={`${styles.mphAtRpm} ${styles.outputGraph}`}
+         ref={ref} style={style}>
       <Stage width={canvasWidth} height={canvasHeight}>
         <Layer>
           <Axes data={data} />

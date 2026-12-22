@@ -14,6 +14,9 @@ export default function Axes({data}: { data: OutputDiagramData }) {
   const oneInchInPixels = data.millimetersToPixels(25.4);
   const tireHeightHalfPixels = data.millimetersToPixels(tireSpec.tireDiameterMillimeters / 2);
 
+  // Where the inches are close together, every other one gets a label.
+  const labelInterval = oneInchInPixels < 36 ? 2 : 1;
+
   const horizontalTickMarks = 1 + data.pixelsToInches(data.canvasWidth);
   const verticalTickMarks = 1 + data.pixelsToInches(data.canvasHeight);
 
@@ -25,11 +28,13 @@ export default function Axes({data}: { data: OutputDiagramData }) {
             data.leftMargin + oneInchInPixels * i, 15,
             data.leftMargin + oneInchInPixels * i, 23,
           ]} stroke={data.axesColor} strokeWidth={1}/>
-          <Text x={data.leftMargin + oneInchInPixels * i - 10}
-                y={0}
-                fontSize={12}
-                fill={data.axesColor}
-                text={`${i} in`}/>
+          {i % labelInterval === 0 && data.leftMargin + oneInchInPixels * i + 20 <= data.canvasWidth && (
+            <Text x={data.leftMargin + oneInchInPixels * i - 10}
+                  y={0}
+                  fontSize={12}
+                  fill={data.axesColor}
+                  text={`${i} in`}/>
+          )}
         </React.Fragment>
       ))}
       {Array.from({length: verticalTickMarks}).map((_, i) => (

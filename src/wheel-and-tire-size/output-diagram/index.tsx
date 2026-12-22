@@ -1,7 +1,9 @@
+import "@/shared/konva-global";
 import {Layer, Stage} from 'react-konva';
 import {useSet} from "@/wheel-and-tire-size/set-context";
 import styles from "@/wheel-and-tire-size/style.module.css";
 import React, {useSyncExternalStore} from "react";
+import {useFittedWidth} from "@/shared/use-fitted-width";
 import {OutputDiagramData} from "@/wheel-and-tire-size/output-diagram/data";
 import Axes from "@/wheel-and-tire-size/output-diagram/axes";
 import Wheel from "@/wheel-and-tire-size/output-diagram/wheel";
@@ -28,6 +30,13 @@ export default function OutputDiagram({index}: Props) {
 
   const devicePixelRatio = useSyncExternalStore(subscribeToResize, getDevicePixelRatio, () => 1);
 
+  const leftMarginInches = 1.5;
+  const rightMarginInches = 1;
+  const drawingWidthMillimeters = Math.max(tireSpec?.sectionWidthMillimeters ?? 0, wheelSpec.wheelWidthMillimeters)
+    + (leftMarginInches + rightMarginInches) * 25.4;
+  const fullScaleFactor = devicePixelRatio * 1.5;
+  const {ref, style, fittedWidth} = useFittedWidth(drawingWidthMillimeters * fullScaleFactor);
+
   if (tireSpec?.sectionWidthMillimeters === undefined ||
     tireSpec?.tireDiameterMillimeters === undefined) {
     return <p>Insufficient information to render.</p>;
@@ -37,7 +46,7 @@ export default function OutputDiagram({index}: Props) {
   const totalTireWidthMillimeters = tireSpec.sectionWidthMillimeters;
   const totalWheelWidthMillimeters = wheelSpec.wheelWidthMillimeters;
 
-  const scaleFactor = devicePixelRatio * 1.5;
+  const scaleFactor = Math.min(fullScaleFactor, fittedWidth / drawingWidthMillimeters);
 
   function millimetersToPixels(millimeters: number): number {
     return millimeters * scaleFactor;
@@ -57,9 +66,9 @@ export default function OutputDiagram({index}: Props) {
 
   const oneInchInPixels = inchesToPixels(1);
   const bottomMargin = oneInchInPixels;
-  const leftMargin = oneInchInPixels * 1.5;
+  const leftMargin = oneInchInPixels * leftMarginInches;
   const topMargin = oneInchInPixels * 1.5;
-  const rightMargin = oneInchInPixels;
+  const rightMargin = oneInchInPixels * rightMarginInches;
 
   let canvasWidth: number;
   const canvasHeight = millimetersToPixels(totalTireHeightMillimeters) + topMargin + bottomMargin;
@@ -134,7 +143,7 @@ export default function OutputDiagram({index}: Props) {
   }
 
   return (
-    <div id={`mphAtRpm${index}`} className={`${styles.outputDiagram}`}>
+    <div id={`mphAtRpm${index}`} className={`${styles.outputDiagram}`} ref={ref} style={style}>
       <Stage width={canvasWidth} height={canvasHeight}>
         <Layer>
           <Wheel data={data}/>
