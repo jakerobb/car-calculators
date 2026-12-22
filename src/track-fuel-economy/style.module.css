@@ -1,0 +1,53 @@
+@reference "tailwindcss";
+
+.trackFuelEconomy {
+  input {
+    border: 1px solid black;
+    margin: 2px;
+    text-align: right;
+    width: unset;
+  }
+}
+
+.settings {
+  @apply mb-4 flex flex-col items-start gap-4;
+  label {
+    @apply text-lg;
+  }
+
+  input[type="checkbox"] {
+    @apply mr-2 w-5 h-5;
+  }
+
+  select {
+    @apply border rounded px-1 py-0.5;
+  }
+}
+
+.inputLabel {
+  @apply text-right pr-1 md:whitespace-nowrap md:w-55;
+}
+
+.inputData {
+  @apply sm:whitespace-nowrap sm:w-60;
+}
+
+.inputs {
+  th, td {
+    @apply pb-2 md:pb-1;
+  }
+}
+
+.outputs {
+  th, td {
+    @apply pb-2 md:pb-1;
+  }
+
+  th {
+    @apply text-right pr-2 md:whitespace-nowrap md:w-50;
+  }
+
+  td {
+    @apply sm:whitespace-nowrap sm:w-65;
+  }
+}

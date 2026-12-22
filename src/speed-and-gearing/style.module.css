@@ -1,0 +1,258 @@
+@reference "tailwindcss";
+
+.cars {
+  @apply flex flex-col lg:flex-row  items-start gap-3;
+}
+
+.car {
+
+}
+
+.carHeading {
+  @apply font-bold mb-2;
+}
+
+.preferences {
+  @apply mb-3 flex flex-wrap items-start gap-6;
+
+  label {
+    @apply mr-2;
+    display: block;
+  }
+
+  .preferenceItemContent {
+    @apply flex flex-row items-center;
+  }
+
+  input[type="checkbox"] {
+    /*@apply mr-1 w-5 h-5;*/
+    @apply cursor-pointer mr-2 w-8 h-8 bg-white hover:brightness-95 active:shadow-inner active:translate-y-px transition-all;
+  }
+
+  input[type="radio"] {
+    @apply mr-1 w-5 h-5;
+  }
+}
+
+.inputPresets {
+  @apply mb-3 flex flex-wrap items-start gap-2;
+}
+
+.controls {
+  @apply flex gap-2 justify-end;
+
+  button {
+    @apply cursor-pointer bg-white border border-black px-2 py-1 mt-1 text-sm rounded shadow-[inset_0_2px_0_#ffffff,inset_0_-2px_0_#cbd5e1] hover:brightness-95 active:shadow-inner active:translate-y-px transition-all;
+  }
+}
+
+.inputs {
+  @apply flex flex-wrap gap-10 items-start pb-2;
+
+  h3 {
+    @apply whitespace-nowrap;
+  }
+
+  label {
+    @apply inline-block font-medium mr-1;
+  }
+
+  .transmissionRatios label {
+    @apply text-right w-4;
+  }
+
+  .calculationRange label {
+    @apply text-right w-30;
+  }
+
+  button:not(.iconButton) {
+    @apply cursor-pointer bg-white border border-black px-2 py-1 mt-1 text-sm rounded shadow-[inset_0_2px_0_#ffffff,inset_0_-2px_0_#cbd5e1] transition-all;
+  }
+
+  button:not(:disabled) {
+    @apply hover:brightness-95 active:shadow-inner active:translate-y-px;
+  }
+
+  button:disabled {
+    @apply cursor-default bg-gray-200 border-gray-400 text-gray-500 shadow-none active:translate-y-0;
+  }
+
+  button.iconButton {
+    @apply cursor-pointer bg-inherit border-0 mx-2 my-0 transition-all;
+  }
+
+  input[type="number"] {
+    /* The margins match numeric-input.module.css, whose rule ties with this one, apart from the left. */
+    @apply bg-white border border-gray-400 rounded ml-[1px] mr-1 py-[1px] my-0 mb-1 text-right;
+  }
+
+  .specType {
+    @apply text-sm;
+  }
+}
+
+.gearInput {
+  @apply inline
+}
+
+.inputGroup {
+  @apply flex flex-col gap-[1px];
+  flex-shrink: 0; /* don’t let it shrink */
+  flex-grow: 0; /* don’t let it grow */
+  flex-basis: auto; /* take only as much space as it needs */
+}
+
+.inputSection {
+  @apply mb-3;
+
+  label select {
+    @apply ml-1;
+  }
+
+  label select option {
+    @apply font-normal;
+  }
+
+  select {
+    @apply cursor-pointer bg-white border border-gray-400 rounded mx-[1px] px-1 py-1 mb-1 w-auto;
+  }
+
+  .inputField {
+    white-space: nowrap;
+  }
+}
+
+.inputLabel {
+  @apply font-bold mb-2
+}
+
+.inputHeading {
+  @apply font-bold text-lg;
+}
+
+.gearRow, .finalDriveRow {
+  @apply flex items-center gap-2;
+}
+
+.tireOutputs {
+  @apply mt-2;
+
+  .tireOutputLabel {
+    @apply inline-block text-right mr-1 w-26;
+  }
+  .tireOutputUnit {
+    @apply text-xs;
+  }
+  .specDivider {
+    @apply text-sm;
+  }
+}
+
+.outputGraph {
+
+}
+
+.mphRow {
+
+}
+
+.mph {
+
+}
+
+.rpm {
+
+}
+
+.avoid {
+
+}
+
+.outputTable {
+  td {
+    width: 4.5em;
+  }
+
+  th, td {
+    padding: 0.1em 0.3em;
+  }
+
+  tr.avoid th, tr.avoid td {
+    background-color: #ff9999 !important;
+  }
+
+  tr td.overSpeed {
+    color: #aaaaaa;
+  }
+
+  .tooltipHoverTarget {
+    display: block;
+  }
+
+  .tooltipHoverTarget .tooltip {
+    display: none;
+  }
+
+  .tooltipText {
+    display: block;
+    white-space: nowrap;
+    font-weight: normal;
+  }
+
+  td.maybeOverSpeed {
+    color: #9c4e32;
+  }
+
+  td.topGearCruise {
+    background-color: #aaddaa !important;
+  }
+
+  td, th {
+    text-align: right;
+  }
+
+  .gearNumber, .rpm {
+    font-weight: bold;
+  }
+
+  th.gear, th.gearNumber {
+    font-weight: bold;
+    font-size: 120%;
+  }
+
+  tr.bottomGearRow {
+    border-top: 0.15em solid #919af5;
+  }
+
+  tr:nth-child(odd) {
+    td:not(.maxAccel), td.maxAccel.overSpeed {
+      background-color: #d1daf5;
+    }
+
+    td.maxAccel:not(.overSpeed) {
+      background-color: #aaaaff;
+    }
+
+    th {
+      background-color: #c1caf5;
+    }
+  }
+
+  tr:nth-child(even) {
+    td.maxAccel:not(.overSpeed) {
+      background-color: #bbbbff;
+    }
+
+    th {
+      background-color: #d1daf5;
+    }
+  }
+
+  thead th {
+    background-color: #b1baf5;
+  }
+
+  thead {
+    border-bottom: 0.15em solid #919af5;
+  }
+}

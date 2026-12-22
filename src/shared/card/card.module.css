@@ -1,0 +1,9 @@
+@reference "tailwindcss";
+
+.card {
+  @apply rounded-xl border bg-sky-50/50 border-sky-100 shadow-lg p-6;
+}
+
+.title {
+  @apply text-2xl font-semibold text-slate-900 mb-3 pb-2 border-sky-200/60;
+}

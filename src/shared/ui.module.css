@@ -1,0 +1,44 @@
+@reference "tailwindcss";
+
+.button {
+  @apply text-sm px-2 py-1 border rounded;
+}
+
+.danger {
+  @apply text-red-600;
+}
+
+.checkboxLabel {
+  @apply flex items-center;
+}
+
+.cards {
+  @apply flex flex-wrap w-fit gap-4;
+}
+
+.tooltipTarget {
+  position: relative;
+  display: inline-block;
+  cursor: pointer;
+}
+
+.tooltip {
+  visibility: hidden;
+  border-radius: 0.2em;
+  position: absolute;
+  top: -0.2em;
+  left: 120%;
+  z-index: 100;
+  border: 1px solid black;
+  background-color: #ffffe0;
+  color: black;
+  text-align: left;
+  padding: 0.15em 0.3em;
+  font-size: 0.9em;
+  display: inline-block;
+  min-width: 10ch;
+}
+
+.tooltipTarget:hover .tooltip {
+  visibility: visible;
+}
